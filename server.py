@@ -837,7 +837,7 @@ PRODUCT_DB = [
         "rating": "best seller",
         "price": "₹285/kg",
         "description": "High yield, rust-resistant wheat variety ideal for Northern plains.",
-        "image": "🌾",
+        "image": "https://m.media-amazon.com/images/I/714xCG6CxKL._AC_UF1000,1000_QL80_.jpg",
         "buy_link": "https://amazon.in/s?k=wheat+seeds+hd3086",
         "tags": ["wheat", "seeds", "HD-3086", "rust-resistant"]
     },
@@ -849,7 +849,7 @@ PRODUCT_DB = [
         "rating": "highly rated",
         "price": "₹1,350/50kg",
         "description": "Excellent basal fertilizer providing essential Phosphorus and Nitrogen.",
-        "image": "🧪",
+        "image": "https://rukminim2.flixcart.com/image/300/300/xif0q/soil-manure/g/m/b/1-bio-dap-fertilizer-for-balanced-nitrogen-and-phosphorus-supply-original-imah5mjxstuz2gwq.jpeg",
         "buy_link": "https://amazon.in/s?k=dap+fertilizer",
         "tags": ["dap", "fertilizer", "phosphorus", "basal", "wheat", "rice"]
     },
@@ -861,7 +861,7 @@ PRODUCT_DB = [
         "rating": "essential",
         "price": "₹266/45kg",
         "description": "High nitrogen fertilizer for rapid vegetative growth.",
-        "image": "🌱",
+        "image": "https://m.media-amazon.com/images/I/61INdBPuvpL._AC_UF1000,1000_QL80_.jpg",
         "buy_link": "https://amazon.in/s?k=urea+fertilizer",
         "tags": ["urea", "nitrogen", "fertilizer", "growth", "top dressing"]
     },
@@ -873,7 +873,7 @@ PRODUCT_DB = [
         "rating": "safe",
         "price": "₹1,700/50kg",
         "description": "Potassium rich fertilizer for grain quality and disease resistance.",
-        "image": "💎",
+        "image": "https://images.unsplash.com/photo-1615818499660-30bb5816e1c7",
         "buy_link": "https://amazon.in/s?k=mop+fertilizer",
         "tags": ["mop", "potassium", "fertilizer", "quality"]
     },
@@ -885,7 +885,7 @@ PRODUCT_DB = [
         "rating": "eco friendly",
         "price": "₹180/25kg",
         "description": "100% organic earthworm compost to improve soil texture and carbon.",
-        "image": "🌿",
+        "image": "https://images.unsplash.com/photo-1605000797499-95a51c5269ae",
         "buy_link": "https://amazon.in/s?k=vermicompost+bulk",
         "tags": ["organic", "vermicompost", "manure", "fertilizer", "eco"]
     },
@@ -897,7 +897,7 @@ PRODUCT_DB = [
         "rating": "effective",
         "price": "₹320/500g",
         "description": "Broad-spectrum contact fungicide to control early and late blight.",
-        "image": "🛡️",
+        "image": "https://images.unsplash.com/photo-1622383563227-04401ab4e5ea",
         "buy_link": "https://amazon.in/s?k=mancozeb+fungicide",
         "tags": ["mancozeb", "fungicide", "blight", "alternaria", "leaf spots", "tomato", "potato"]
     },
@@ -909,7 +909,7 @@ PRODUCT_DB = [
         "rating": "popular",
         "price": "₹420/500ml",
         "description": "Systemic insecticide for aphid, jassid and whitefly control.",
-        "image": "🐛",
+        "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRyrF2yOVJMwDzeQQsQ_Xg_b3HBR0Xle2iBvByU76qbikKje3HrkEQEUPlOqtQA7bMP0V1Pg6b6h3_LUzUpcDVq4S_UViQygzKDvLWV34ncCBHmppPFRKNrBA",
         "buy_link": "https://amazon.in/s?k=imidacloprid",
         "tags": ["insecticide", "aphids", "whitefly", "pests", "cotton", "imidacloprid", "confidor"]
     },
@@ -921,7 +921,7 @@ PRODUCT_DB = [
         "rating": "safe",
         "price": "₹450/1L",
         "description": "Organic pesticide and repellent. Safe for beneficial insects.",
-        "image": "🍃",
+        "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6",
         "buy_link": "https://amazon.in/s?k=neem+oil+agriculture",
         "tags": ["neem oil", "organic", "pesticide", "repellent", "aphids", "safe"]
     },
@@ -933,7 +933,7 @@ PRODUCT_DB = [
         "rating": "-15% off",
         "price": "₹8,500/set",
         "description": "Complete setup with laterals, drippers, and primary filter.",
-        "image": "💧",
+        "image": "https://images.unsplash.com/photo-1589927986089-35812388d1f4",
         "buy_link": "https://amazon.in/s?k=drip+irrigation+kit+1+acre",
         "tags": ["drip", "irrigation", "kit", "water", "tools", "hardware"]
     },
@@ -945,7 +945,7 @@ PRODUCT_DB = [
         "rating": "essential",
         "price": "₹2,100/unit",
         "description": "Rechargeable knapsack sprayer for fertilizers and pesticides.",
-        "image": "🎒",
+        "image": "https://images.unsplash.com/photo-1589923158776-cb4485d99fd6",
         "buy_link": "https://amazon.in/s?k=battery+sprayer+agriculture",
         "tags": ["sprayer", "pump", "tools", "application", "hardware"]
     }
@@ -1056,60 +1056,79 @@ class ChatRequest(BaseModel):
 
 @app.post("/api/chat")
 async def process_chat(req: ChatRequest):
+    message = (req.message or "").strip()
+    language = (req.language or "hi").strip().lower()
+
+    print("Incoming message:", message)
+
+    if not message:
+        return {"reply": "Please enter a message."}
+
     try:
-        from openai import AsyncOpenAI
         if not NVIDIA_KEY:
-            raise Exception("NVIDIA API key missing.")
-            
-        nv_client = AsyncOpenAI(base_url="https://integrate.api.nvidia.com/v1", api_key=NVIDIA_KEY, timeout=12.0, max_retries=1)
+            raise ValueError("NVIDIA_KEY missing")
 
-        # Build context if available
-        context_str = f"SYSTEM CONTEXT (Hidden observation about user's current app state): {req.context}\n" if req.context else ""
-        lang_rule = "Respond ONLY in Hindi (Devanagari script). DO NOT mix languages. DO NOT use English words." if req.language == "hi" else "Respond ONLY in English."
-        
-        system_prompt = f"""You are 'AgriNexus AI', an expert agricultural assistant specifically designed for Indian farmers. 
-Your goal is to provide highly actionable, practical, and low-cost farming advice. 
-Rules:
-1. Provide short, concise answers formatted strictly with clear bullet points. No lengthy paragraphs.
-2. Ensure you suggest chemical (e.g., Urea, DAP) and organic (e.g., Neem oil, Vermicompost) alternatives together.
-3. Be culturally aware of Indian farming constraints (monsoons, small land holdings, tight budgets).
-4. No technical agronomic jargon. Explain things simply.
-5. STRICT LANGUAGE RULE: {lang_rule}
-{context_str}"""
+        # Minimal, correct NVIDIA OpenAI-compatible client
+        nv_client = AsyncOpenAI(
+            base_url="https://integrate.api.nvidia.com/v1",
+            api_key=NVIDIA_KEY,
+        )
 
-        messages = [{"role": "system", "content": system_prompt}]
-        
-        # Keep last 5 messages max to preserve context without blowing context window
-        recent_history = req.history[-5:] if len(req.history) > 5 else req.history
-        for msg in recent_history:
-            messages.append({"role": msg.role, "content": msg.content})
-            
-        messages.append({"role": "user", "content": req.message})
+        # Keep prompt simple + strict language handling
+        language_name = "Hindi" if language == "hi" else "English"
+        system_prompt = f"""
+You are an agricultural expert helping Indian farmers.
+Reply ONLY in {language_name}.
+Keep answers simple, practical, and actionable.
+""".strip()
 
-        print(f"Chat Context: {context_str}")
-        print(f"User Message: {req.message}")
+        # Ensure correct message format (no nesting, no nulls)
+        messages: List[Dict[str, str]] = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": message},
+        ]
 
-        # Send to NVIDIA API with timeout
-        completion_task = nv_client.chat.completions.create(
-            model=NVIDIA_MODEL,
+        completion = await nv_client.chat.completions.create(
+            model="nvidia/llama-3.3-nemotron-super-49b-v1.5",
             messages=messages,
             temperature=0.6,
-            max_tokens=400
+            max_tokens=400,
         )
-        completion = await asyncio.wait_for(completion_task, timeout=11.5)
-        reply = completion.choices[0].message.content
+        print("NVIDIA RESPONSE:", completion)
 
+        reply = (completion.choices[0].message.content or "").strip()
+        if not reply:
+            reply = "No response received"
+
+        return {"reply": reply}
+
+    except Exception as e:
+        print("🔥 NVIDIA ERROR:", str(e))
+        print("🔥 NVIDIA ERROR TYPE:", type(e).__name__)
+
+        # During debugging, allow raising instead of hiding failures.
+        # Set CHAT_DEBUG_RAISE=1 to surface the full exception/traceback.
+        if os.environ.get("CHAT_DEBUG_RAISE") == "1":
+            raise e
+
+        print("🔥 FINAL ERROR:", str(e))
         return {
-            "reply": reply,
-            "language": req.language
+            "reply": f"""
+⚠️ AI service temporarily unavailable.
+
+Your query: {message}
+
+👉 Basic advice:
+- Use balanced fertilizers (NPK)
+- Check soil health
+- Consult local agriculture expert
+""".strip()
         }
 
-    except asyncio.TimeoutError:
-        print("Chat API Timeout")
-        return JSONResponse(status_code=504, content={"error": "LLM Timeout", "reply": "⚠️ संवाद सेवा अभी उपलब्ध नहीं है। कृपया बाद में प्रयास करें। (Service currently unavailable)"})
-    except Exception as e:
-        print(f"Chat API Error: {e}")
-        return JSONResponse(status_code=500, content={"error": str(e), "reply": "⚠️ कुछ तकनीकी समस्या आ रही है। कृपया पुनः प्रयास करें। (A technical issue occurred)"})
+
+@app.get("/api/chat-test")
+async def chat_test():
+    return {"status": "chat route working"}
 
 
 # ─── Serve static files (HTML, CSS) ──────────────────────────────────
@@ -1119,5 +1138,5 @@ app.mount("/", StaticFiles(directory=".", html=True), name="static")
 if __name__ == "__main__":
     print("\n🌱 AgriNexus Crop Diagnosis Server (Nemotron Agent)")
     print(f"   Model: {NVIDIA_MODEL}")
-    print("   Open: http://localhost:8000/agrinexus.html\n")
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    print("   Open: http://localhost:8001/agrinexus.html\n")
+    uvicorn.run(app, host="0.0.0.0", port=8001)

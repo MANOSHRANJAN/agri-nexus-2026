@@ -12,6 +12,11 @@
             if (tabs[name] !== undefined) navTabs[tabs[name]]?.classList.add('active');
             window.scrollTo(0, 0);
 
+            // Re-initialize Lucide icons for the newly visible page
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
             // Fetch schemes if loading for the first time
             if (name === 'schemes' && !window.schemesLoaded) {
                 fetchSchemes();
@@ -37,6 +42,13 @@
             const container = document.getElementById('reelsRow');
             if(!container) return;
             
+            // Skeleton Loader
+            container.innerHTML = `
+                <div class="reel-card skeleton"></div>
+                <div class="reel-card skeleton"></div>
+                <div class="reel-card skeleton"></div>
+            `;
+            
             // Prefer explicitly set lang, fallback to local heuristic or default
             const isHindi = /[\u0900-\u097F]/.test(window.chatHistory.map(m=>m.content).join(" ")||'');
             const targetLang = langOverride || (isHindi ? "hi" : "en");
@@ -54,7 +66,7 @@
                         card.innerHTML = `
                             <!-- Using standard generic thumbnail wrapper for safe iframe block -->
                             <div style="position:absolute;inset:0;opacity:0.6;overflow:hidden;border-radius:24px;">
-                                <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px">▶️</div>
+                                <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px"><i data-lucide="play-circle" style="width:48px;height:48px"></i></div>
                             </div>
                             <div class="reel-gradient"></div>
                             <div class="reel-content" style="padding-bottom:10px;">
@@ -67,15 +79,16 @@
                             </div>
                             <div class="reel-actions">
                                 <div>
-                                    <div class="reel-btn save-btn" onclick="toggleSaveReel(this, '${reel.id}')" title="Save for later"><span class="reel-emoji">🔖</span></div>
+                                    <div class="reel-btn save-btn" onclick="toggleSaveReel(this, '${reel.id}')" title="Save for later"><span class="reel-emoji"><i data-lucide="bookmark"></i></span></div>
                                 </div>
                                 <div>
-                                    <div class="reel-btn" onclick="toggleLearned(this)" title="Mark as Learned"><span class="reel-emoji">✅</span></div>
+                                    <div class="reel-btn" onclick="toggleLearned(this)" title="Mark as Learned"><span class="reel-emoji"><i data-lucide="check-circle"></i></span></div>
                                 </div>
                             </div>
                         `;
                         container.appendChild(card);
                     });
+                    if (window.lucide) lucide.createIcons();
                 } else {
                     container.innerHTML = '<div style="padding:20px;color:var(--text-secondary)">No educational reels found for this topic.</div>';
                 }
@@ -86,23 +99,24 @@
 
         function toggleSaveReel(btn, id) {
             btn.classList.toggle('saved');
-            const icon = btn.querySelector('.reel-emoji');
+            const iconContainer = btn.querySelector('.reel-emoji');
             
             if (btn.classList.contains('saved')) {
-                icon.textContent = '📑';
+                iconContainer.innerHTML = '<i data-lucide="bookmark-check"></i>';
                 btn.style.background = 'rgba(34, 197, 94, 0.4)';
-                showToast('Lesson Saved 🔖');
+                showToast('Lesson Saved');
             } else {
-                icon.textContent = '🔖';
+                iconContainer.innerHTML = '<i data-lucide="bookmark"></i>';
                 btn.style.background = 'rgba(255,255,255,0.15)';
                 showToast('Removed from Saved');
             }
+            if (window.lucide) lucide.createIcons();
         }
 
         function toggleLearned(btn) {
-            btn.style.background = 'var(--emerald)';
+            btn.style.background = 'var(--primary)';
             btn.style.color = 'white';
-            showToast('Module Completed 🎓');
+            showToast('Module Completed');
         }
 
         window.goToReels = function(category, lang) {
@@ -153,7 +167,7 @@
                 const lon = locationData.longitude;
                 const city = locationData.city || "Current Location";
                 
-                await fetchWeather(lat, lon, `📍 ${city}`);
+                await fetchWeather(lat, lon, `${city}`);
             } catch (error) {
                 console.error("IP location fallback failed:", error);
                 showToast("Location access denied. Displaying default weather.");
@@ -165,7 +179,7 @@
                 navigator.geolocation.getCurrentPosition(async (position) => {
                     const lat = position.coords.latitude;
                     const lon = position.coords.longitude;
-                    await fetchWeather(lat, lon, `📍 Current Location`);
+                    await fetchWeather(lat, lon, `Current Location`);
                 }, (error) => {
                     console.warn(`GPS Location failed (Error Code: ${error.code}). Attempting IP fallback.`, error);
                     fetchWeatherFromIP();
@@ -218,18 +232,21 @@
             if (uploadActions) uploadActions.style.pointerEvents = 'none';
 
             // Inject loading UI into the result box
-            resBox.querySelector('.diag-disease').innerText = '🔬 Analyzing...';
+            resBox.querySelector('.diag-disease').innerText = 'Analyzing...';
             resBox.querySelector('.diag-confidence').innerText = '';
             document.getElementById('treatmentSteps').innerHTML =
-                '<div id="diagStageText" style="text-align:center;padding:24px 0;color:var(--gray-400);font-size:14px;font-weight:500;">' +
-                '📤 Uploading image to AI Lab...</div>';
+                '<div id="diagStageText" style="text-align:center;padding:24px 0;color:var(--text-tertiary);font-size:14px;font-weight:700;">' +
+                'Uploading image to AI Lab...</div>' +
+                '<div class="skeleton" style="height:12px;margin-bottom:8px"></div>' +
+                '<div class="skeleton" style="height:12px;margin-bottom:8px"></div>' +
+                '<div class="skeleton" style="height:120px;margin-bottom:8px"></div>';
             resBox.classList.add('show');
             resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             // Cycle through stage messages
-            const stageTimer = setTimeout(() => setDiagnosisStage('🔍 Detecting disease...'), 2000);
-            const stageTimer2 = setTimeout(() => setDiagnosisStage('🧠 Generating treatment plan...'), 5000);
-            const stageTimer3 = setTimeout(() => setDiagnosisStage('⏳ Almost done — finalizing advice...'), 12000);
+            const stageTimer = setTimeout(() => setDiagnosisStage('Detecting disease...'), 2000);
+            const stageTimer2 = setTimeout(() => setDiagnosisStage('Generating treatment plan...'), 5000);
+            const stageTimer3 = setTimeout(() => setDiagnosisStage('Almost done — finalizing advice...'), 12000);
 
             try {
                 const formData = new FormData();
@@ -266,7 +283,7 @@
                 resBox.querySelector('.diag-disease').innerText = `${data.disease} (${data.crop})`;
                 resBox.querySelector('.diag-confidence').innerText =
                     `${data.confidence}% confidence · Detected ${data.crop}` +
-                    (data.advice_source === 'fallback' ? ' · 📋 Local advice' : ' · 🤖 AI advice');
+                    (data.advice_source === 'fallback' ? ' · Local advice' : ' · AI advice');
 
                 document.getElementById('severityFill').style.width = data.severity_pct + '%';
                 document.getElementById('severityStatus').innerText = data.severity;
@@ -279,9 +296,9 @@
                 // Add Marketplace & Reels CTA
                 const cleanDisease = (data.disease || '').replace(/[^a-zA-Z]/g, " ").trim() || data.crop || 'fungicide';
                 adviceHtml += `
-                 <div style="margin-top:24px;text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;display:flex;flex-direction:column;gap:12px">
-                    <button style="background:var(--secondary);color:#111;font-weight:700;padding:12px 24px;border:none;border-radius:8px;cursor:pointer;font-size:14px;box-shadow:0 4px 12px rgba(183,230,105,0.2);" onclick="goToMarketplace('${cleanDisease}')">🛒 Shop Recommended Treatments</button>
-                    <button style="background:linear-gradient(135deg, #111, #333);color:#fff;font-weight:700;padding:12px 24px;border:1px solid #444;border-radius:8px;cursor:pointer;font-size:14px;" onclick="goToReels('disease')">▶️ Watch Treatment Guide</button>
+                 <div style="margin-top:24px;text-align:center;padding:16px;background:var(--surface-sunken);border-radius:12px;display:flex;flex-direction:column;gap:12px">
+                    <button class="btn btn-primary" onclick="goToMarketplace('${cleanDisease}')"><i data-lucide="shopping-cart"></i> Shop Recommended Treatments</button>
+                    <button class="btn btn-secondary" onclick="goToReels('disease')"><i data-lucide="play-circle"></i> Watch Treatment Guide</button>
                  </div>`;
 
                 document.getElementById('treatmentSteps').innerHTML = adviceHtml;
@@ -292,7 +309,7 @@
                 resBox.classList.remove('loading');
                 resBox.classList.add('show');
                 resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                showToast('Diagnosis & treatment plan ready ✅');
+                showToast('Diagnosis & treatment plan ready');
 
             } catch (err) {
                 console.error('Diagnosis error:', err);
@@ -358,8 +375,8 @@
                 ph_soil: parseFloat(document.getElementById('soilPH').value) || null
             };
 
-            btn.innerText = "⏳ Running Agronomy Engine...";
-            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--gray-400);">Calculating algorithmic requirements...</td></tr>';
+            btn.innerText = "Running Agronomy Engine...";
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-tertiary);">Calculating algorithmic requirements...</td></tr>';
             aiContainer.style.display = 'none';
             resultBox.classList.add('show');
 
@@ -397,7 +414,7 @@
                     }
                     
                     const cleanName = rec.name.split('(')[0].trim();
-                    const buyBtn = `<button style="background:transparent;border:1px solid var(--secondary);color:var(--secondary);border-radius:4px;padding:4px 8px;font-size:11px;cursor:pointer;margin-top:6px;width:100%" onclick="goToMarketplace('${cleanName}')">🛒 Buy</button>`;
+                    const buyBtn = `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; margin-top:6px; width:100%" onclick="goToMarketplace('${cleanName}')"><i data-lucide="shopping-cart" style="width:10px;height:10px"></i> Buy</button>`;
                     
                     tbody.innerHTML += `
                         <tr>
@@ -415,10 +432,11 @@
                 // 2. Render AI Advice
                 if (data.ai_advice) {
                     aiContainer.style.display = 'block';
-                    aiContainer.innerHTML = `<strong style="color:var(--secondary);">🤖 AI Agronomist Insights</strong><br><br>${data.ai_advice.replace(/\\n/g, '<br>')}`;
+                    const safeAdvice = (data.ai_advice || "").toString();
+                    aiContainer.innerHTML = `<strong style="color:var(--primary);"><i data-lucide="bot"></i> AI Agronomist Insights</strong><br><br>${safeAdvice.replace(/\\n/g, '<br>')}`;
                     aiContainer.innerHTML += `
                         <div style="margin-top:16px;">
-                            <button style="width:100%;background:linear-gradient(135deg, #111, #333);color:#fff;font-weight:600;padding:10px;border:1px solid #444;border-radius:6px;cursor:pointer;font-size:13px;" onclick="goToReels('fertilizer')">▶️ Watch Application Tutorials</button>
+                            <button class="btn btn-secondary" style="width:100%" onclick="goToReels('fertilizer')"><i data-lucide="play-circle"></i> Watch Application Tutorials</button>
                         </div>`;
                 }
 
@@ -432,7 +450,8 @@
                 console.error(err);
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--red);">Calculation failed: ${err.message}</td></tr>`;
             } finally {
-                btn.innerText = "⚗️ Calculate My Fertilizer Plan";
+                btn.innerHTML = '<i data-lucide="flask-conical"></i> Calculate My Fertilizer Plan';
+                if (window.lucide) lucide.createIcons();
             }
         }
 
@@ -447,8 +466,9 @@
         function toggleSpeaker() {
             window.voiceOutputEnabled = !window.voiceOutputEnabled;
             const btn = document.getElementById('speakerToggleBtn');
-            btn.innerHTML = window.voiceOutputEnabled ? "🔊" : "🔇";
+            btn.innerHTML = window.voiceOutputEnabled ? '<i data-lucide="volume-2"></i>' : '<i data-lucide="volume-x"></i>';
             showToast(window.voiceOutputEnabled ? "Voice Output Enabled" : "Voice Output Disabled");
+            if (window.lucide) lucide.createIcons();
             if (!window.voiceOutputEnabled) {
                 window.speechSynthesis.cancel();
             }
@@ -459,7 +479,8 @@
             window.speechSynthesis.cancel(); // kill existing
 
             // Clean markdown for TTS
-            const cleanText = text.replace(/\\*\\*/g, '').replace(/#/g, '').replace(/\\*/g, '');
+            const safeMessage = (text || "").toString();
+            const cleanText = safeMessage.replace(/\\*\\*/g, '').replace(/#/g, '').replace(/\\*/g, '');
             const utterance = new SpeechSynthesisUtterance(cleanText);
             
             // Set basic language
@@ -477,7 +498,7 @@
 
         function startVoiceRecording() {
             if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-                showToast("Your browser doesn't support Voice Input ⚠️");
+                showToast("Your browser doesn't support Voice Input");
                 return;
             }
             
@@ -493,7 +514,7 @@
             
             micBtn.style.color = "white";
             micBtn.style.background = "var(--red)";
-            showToast("Listening... Speak now 🎙");
+            showToast("Listening... Speak now");
 
             recognition.start();
 
@@ -521,13 +542,16 @@
 
         async function sendChat() {
             const input = document.getElementById('chatInput');
-            const msg = input.value.trim();
-            if (!msg) return;
+            const sendBtn = document.querySelector('.send-btn');
+            const userMessage = ((input?.value || "") + "").trim();
+
+            if (!userMessage || userMessage.trim() === "") return;
+            if (window._chatInFlight) return;
 
             const messages = document.getElementById('chatMessages');
             
             // Render user msg
-            messages.innerHTML += `<div class="msg user"><div class="msg-bubble">${msg}</div><div class="msg-time">Now</div></div>`;
+            messages.innerHTML += `<div class="msg user"><div class="msg-bubble">${userMessage}</div><div class="msg-time">Now</div></div>`;
             input.value = '';
             
             // Render typing indicator
@@ -539,34 +563,39 @@
             messages.scrollTop = messages.scrollHeight;
 
             // Lock Input
-            input.disabled = true;
+            window._chatInFlight = true;
+            if (input) input.disabled = true;
+            if (sendBtn) sendBtn.disabled = true;
 
             // Check Language Heuristics
-            const isHindi = /[\u0900-\u097F]/.test(msg) || /kya|hai|kaise|karo/i.test(msg); // Devanagari or hinglish patterns
+            const isHindi = /[\u0900-\u097F]/.test(userMessage) || /kya|hai|kaise|karo/i.test(userMessage); // Devanagari or hinglish patterns
             const langStr = isHindi ? "hi" : "en";
 
             try {
-                const response = await fetch('/api/chat', {
+                const chatHistory = Array.isArray(window.chatHistory) ? window.chatHistory : [];
+                const chatApiUrl = 'http://localhost:8001/api/chat';
+
+                // Render "Thinking…" in typing bubble for stability
+                typing.innerHTML = '<div class="msg-bubble">Thinking…</div><div class="msg-time">Now</div>';
+
+                const response = await fetch(chatApiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        message: msg,
+                        message: userMessage,
                         language: langStr,
-                        history: window.chatHistory,
+                        history: chatHistory,
                         context: window.chatContext
                     })
                 });
 
-                if (!response.ok) {
-                    const fallback = await response.json();
-                    throw new Error(fallback.reply || "⚠️ संवाद सेवा अभी उपलब्ध नहीं है। कृपया बाद में प्रयास करें। (Service currently unavailable)");
-                }
-
                 const data = await response.json();
+                const reply = data?.reply || "No response received";
                 
                 // Track memory
-                window.chatHistory.push({ role: 'user', content: msg });
-                window.chatHistory.push({ role: 'assistant', content: data.reply });
+                window.chatHistory = chatHistory;
+                window.chatHistory.push({ role: 'user', content: userMessage });
+                window.chatHistory.push({ role: 'assistant', content: reply });
                 if (window.chatHistory.length > 8) {
                     window.chatHistory = window.chatHistory.slice(-8);
                 }
@@ -574,7 +603,7 @@
                 typing.remove();
                 
                 // Format reply and inject
-                const cleanReply = data.reply.replace(/\\n/g, '<br>').replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');
+                const cleanReply = (reply || "").replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
                 messages.innerHTML += `<div class="msg ai"><div class="msg-bubble">${cleanReply}</div><div class="msg-time">Now</div></div>`;
                 
                 // Automatically scroll smoothly to bottom buffer
@@ -582,17 +611,21 @@
 
                 // Play Audio if enabled
                 if (window.voiceOutputEnabled) {
-                    speakResponse(data.reply, langStr);
+                    speakResponse(reply, langStr);
                 }
 
             } catch (err) {
                 typing.remove();
-                const errMsg = err.message || "⚠️ संवाद सेवा अभी उपलब्ध नहीं है। कृपया बाद में प्रयास करें।";
+                const errMsg = err.message || "संवाद सेवा अभी उपलब्ध नहीं है। कृपया बाद में प्रयास करें।";
                 messages.innerHTML += `<div class="msg ai"><div class="msg-bubble" style="background:rgba(255,0,0,0.1);color:var(--red)">${errMsg}</div><div class="msg-time">System</div></div>`;
                 setTimeout(() => { messages.scrollTop = messages.scrollHeight }, 100);
             } finally {
-                input.disabled = false;
-                input.focus();
+                window._chatInFlight = false;
+                if (input) {
+                    input.disabled = false;
+                    input.focus();
+                }
+                if (sendBtn) sendBtn.disabled = false;
             }
         }
         function sendSuggestion(text) {
@@ -617,6 +650,19 @@
 
         // ===== ANIME.JS ENTRANCE ORCHESTRATION =====
         document.addEventListener('DOMContentLoaded', () => {
+            // Add click bounce to all buttons
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('.btn, .calc-btn, .upload-btn, .expert-btn, .add-cart, .chat-send-btn, .nav-tab, .bn-tab, .scheme-apply-btn');
+                if (btn) {
+                    anime({
+                        targets: btn,
+                        scale: [1, 0.95, 1],
+                        duration: 200,
+                        easing: 'easeInOutQuad'
+                    });
+                }
+            });
+
             // Hero entrance timeline
             const heroTl = anime.timeline({
                 easing: 'cubicBezier(0.22, 1, 0.36, 1)',
@@ -764,7 +810,11 @@ let allSchemes = []; // cached global variable
 
 async function fetchSchemes() {
     const listDiv = document.getElementById('schemeList');
-    listDiv.innerHTML = '<div style="text-align:center;padding:40px;color:var(--gray-400);">Loading latest government schemes...</div>';
+    listDiv.innerHTML = `
+        <div class="scheme-item skeleton" style="height:200px"></div>
+        <div class="scheme-item skeleton" style="height:200px"></div>
+        <div class="scheme-item skeleton" style="height:200px"></div>
+    `;
     try {
         const res = await fetch('/api/schemes');
         const json = await res.json();
@@ -813,16 +863,17 @@ function renderSchemes(schemesData) {
                 ${reasonHtml}
                 <div class="scheme-tags">${tagsHtml}</div>
                 <div class="scheme-doc-btn" onclick="window.open('${scheme.doc_link}', '_blank')">
-                    <div class="scheme-doc-icon">📄</div>
+                    <div class="scheme-doc-icon"><i data-lucide="file-text"></i></div>
                     <div class="scheme-doc-text">Download official guidelines (PDF)</div>
                 </div>
                 <div class="scheme-footer">
-                    <div class="scheme-deadline2">⏰ ${scheme.deadline}</div>
-                    <button class="scheme-apply-btn" onclick="window.open('${scheme.apply_link}', '_blank')">Apply Now</button>
+                    <div class="scheme-deadline2"><i data-lucide="clock" style="width:14px;height:14px;display:inline-block;vertical-align:middle"></i> ${scheme.deadline}</div>
+                    <button class="btn btn-primary btn-sm scheme-apply-btn" style="padding:8px 16px; font-size:12px" onclick="window.open('${scheme.apply_link}', '_blank')">Apply Now</button>
                 </div>
             </div>
         `;
     });
+    if (window.lucide) lucide.createIcons();
 }
 
 function filterSchemes(tag) {
@@ -894,7 +945,12 @@ async function submitPersonalizedSchemes() {
 
 async function fetchProducts(category = null, tag = null) {
     const grid = document.getElementById('marketGridContainer');
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gray-400);">Loading products...</div>';
+    grid.innerHTML = `
+        <div class="product-card skeleton" style="height:280px"></div>
+        <div class="product-card skeleton" style="height:280px"></div>
+        <div class="product-card skeleton" style="height:280px"></div>
+        <div class="product-card skeleton" style="height:280px"></div>
+    `;
     
     let url = '/api/products';
     const params = new URLSearchParams();
@@ -914,21 +970,27 @@ async function fetchProducts(category = null, tag = null) {
         grid.innerHTML = '';
         json.data.forEach(p => {
             let badgeHtml = p.rating ? `<span class="product-badge" ${p.type === 'organic' ? 'style="background:var(--green);color:white;"' : ''}>${p.rating}</span>` : '';
-            
+            const fallbackImage = "https://images.unsplash.com/photo-1501004318641-b39e6451bec6";
+            const imageUrl = p.image || fallbackImage;
+
             grid.innerHTML += `
                 <div class="product-card">
-                    <div class="product-img">${p.image}${badgeHtml}</div>
+                    <div class="product-img">
+                        <img src="${imageUrl}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImage}';">
+                        ${badgeHtml}
+                    </div>
                     <div class="product-info">
                         <div class="product-name" style="font-size:14px;font-weight:600">${p.name}</div>
                         <div class="product-seller" style="font-size:12px;color:var(--gray-400);margin-bottom:8px">${p.description.substring(0, 45)}...</div>
                         <div class="product-footer" style="display:flex;justify-content:space-between;align-items:center;">
-                            <div><span class="product-price" style="font-weight:bold;color:var(--text)">${p.price.split('/')[0]}</span><span class="product-unit" style="font-size:11px;color:var(--gray-400)">/${p.price.split('/')[1] || 'unit'}</span></div>
-                            <button class="add-cart" style="background:var(--primary);color:var(--dark);border:none;border-radius:6px;font-size:12px;font-weight:700;padding:6px 14px;cursor:pointer;" onclick="window.open('${p.buy_link}', '_blank')">Buy</button>
+                            <div><span class="product-price" style="font-weight:bold;color:var(--text-primary)">${p.price.split('/')[0]}</span><span class="product-unit" style="font-size:11px;color:var(--text-tertiary)">/${p.price.split('/')[1] || 'unit'}</span></div>
+                            <button class="btn btn-primary btn-sm add-cart" style="padding:6px 12px; font-size:12px" onclick="window.open('${p.buy_link}', '_blank')">Buy</button>
                         </div>
                     </div>
                 </div>
             `;
         });
+        if (window.lucide) lucide.createIcons();
     } catch (e) {
         grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--red);">Failed to load products.</div>`;
     }

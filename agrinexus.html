@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>/* Styles loaded from styles.css */</style>
 </head>
 <body>
@@ -38,18 +39,18 @@
     <!-- ===== HOME PAGE ===== -->
     <div class="page active" id="page-home">
         <div class="home-hero">
-            <div class="home-greeting">Good morning 🌤️</div>
+            <div class="home-greeting">Good morning <i data-lucide="cloud-sun" style="width:16px;height:16px;display:inline-block;vertical-align:middle"></i></div>
             <div class="home-name">Rajesh <span>Singh</span></div>
             <!-- Weather Widget -->
             <div class="weather-widget" onclick="showToast('Opening full weather forecast...')">
                 <div class="weather-left">
-                    <div class="w-loc" id="weatherLoc">📍 Sonipat, Haryana</div>
+                    <div class="w-loc" id="weatherLoc"><i data-lucide="map-pin" style="width:12px;height:12px;display:inline-block;vertical-align:middle"></i> Sonipat, Haryana</div>
                     <div class="w-temp" id="weatherTemp">34°</div>
                     <div class="w-cond" id="weatherCond">Partly Cloudy · Feels like 38°</div>
                 </div>
                 <div class="weather-right">
                     <div style="text-align:center">
-                        <div id="weatherIcon" style="font-size:48px;line-height:1;margin-bottom:8px">⛅</div>
+                        <div id="weatherIcon" style="margin-bottom:8px"><i data-lucide="cloud-sun" style="width:48px;height:48px;color:var(--amber)"></i></div>
                         <div style="font-size:11px;color:var(--gray-400);font-weight:500">UV Index: High</div>
                     </div>
                 </div>
@@ -76,37 +77,37 @@
             <div class="weather-forecast">
                 <div class="forecast-day">
                     <div class="fd-day">Mon</div>
-                    <div class="fd-icon">☀️</div>
+                    <div class="fd-icon"><i data-lucide="sun"></i></div>
                     <div class="fd-temp">36°</div>
                 </div>
                 <div class="forecast-day">
                     <div class="fd-day">Tue</div>
-                    <div class="fd-icon">⛅</div>
+                    <div class="fd-icon"><i data-lucide="cloud-sun"></i></div>
                     <div class="fd-temp">34°</div>
                 </div>
                 <div class="forecast-day">
                     <div class="fd-day">Wed</div>
-                    <div class="fd-icon">🌧️</div>
+                    <div class="fd-icon"><i data-lucide="cloud-rain"></i></div>
                     <div class="fd-temp">28°</div>
                 </div>
                 <div class="forecast-day">
                     <div class="fd-day">Thu</div>
-                    <div class="fd-icon">🌦️</div>
+                    <div class="fd-icon"><i data-lucide="cloud-drizzle"></i></div>
                     <div class="fd-temp">30°</div>
                 </div>
                 <div class="forecast-day">
                     <div class="fd-day">Fri</div>
-                    <div class="fd-icon">☀️</div>
+                    <div class="fd-icon"><i data-lucide="sun"></i></div>
                     <div class="fd-temp">35°</div>
                 </div>
                 <div class="forecast-day">
                     <div class="fd-day">Sat</div>
-                    <div class="fd-icon">☀️</div>
+                    <div class="fd-icon"><i data-lucide="sun"></i></div>
                     <div class="fd-temp">37°</div>
                 </div>
                 <div class="forecast-day">
                     <div class="fd-day">Sun</div>
-                    <div class="fd-icon">⛅</div>
+                    <div class="fd-icon"><i data-lucide="cloud-sun"></i></div>
                     <div class="fd-temp">33°</div>
                 </div>
             </div>
@@ -117,19 +118,19 @@
             <div class="section-label">Quick Actions</div>
             <div class="action-grid">
                 <div class="action-tile" onclick="switchPage('diagnosis')">
-                    <div class="action-icon">🔬</div>
+                    <div class="action-icon"><i data-lucide="scan"></i></div>
                     <div class="action-label">Crop Diagnosis</div>
                 </div>
                 <div class="action-tile" onclick="switchPage('fertilizer')">
-                    <div class="action-icon">🧪</div>
+                    <div class="action-icon"><i data-lucide="flask-conical"></i></div>
                     <div class="action-label">Fertilizer Calc</div>
                 </div>
                 <div class="action-tile" onclick="switchPage('schemes')">
-                    <div class="action-icon">📋</div>
+                    <div class="action-icon"><i data-lucide="file-badge"></i></div>
                     <div class="action-label">Govt Schemes</div>
                 </div>
                 <div class="action-tile" onclick="switchPage('chat')">
-                    <div class="action-icon">🤖</div>
+                    <div class="action-icon"><i data-lucide="bot"></i></div>
                     <div class="action-label">AI Advisor</div>
                 </div>
             </div>
@@ -146,25 +147,25 @@
                     <div class="scheme-badge">PM-KISAN</div>
                     <div class="scheme-name">PM Kisan Samman Nidhi</div>
                     <div class="scheme-amt">₹6,000 / year</div>
-                    <div class="scheme-deadline">Apply before Jun 30</div>
+                    <div class="scheme-deadline"><i data-lucide="clock" style="width:10px;height:10px;display:inline-block;vertical-align:middle"></i> Apply before Jun 30</div>
                 </div>
                 <div class="scheme-card" onclick="switchPage('schemes')">
                     <div class="scheme-badge">FASAL BIMA</div>
                     <div class="scheme-name">Pradhan Mantri Fasal Bima Yojana</div>
                     <div class="scheme-amt">Up to ₹2L coverage</div>
-                    <div class="scheme-deadline">Apply before Jul 15</div>
+                    <div class="scheme-deadline"><i data-lucide="clock" style="width:10px;height:10px;display:inline-block;vertical-align:middle"></i> Apply before Jul 15</div>
                 </div>
                 <div class="scheme-card" onclick="switchPage('schemes')">
                     <div class="scheme-badge">DRIP</div>
                     <div class="scheme-name">Micro Irrigation Subsidy</div>
                     <div class="scheme-amt">55% subsidy</div>
-                    <div class="scheme-deadline">Always open</div>
+                    <div class="scheme-deadline"><i data-lucide="clock" style="width:10px;height:10px;display:inline-block;vertical-align:middle"></i> Always open</div>
                 </div>
                 <div class="scheme-card" onclick="switchPage('schemes')">
                     <div class="scheme-badge">SOIL CARD</div>
                     <div class="scheme-name">Soil Health Card Scheme</div>
                     <div class="scheme-amt">Free soil testing</div>
-                    <div class="scheme-deadline">Always open</div>
+                    <div class="scheme-deadline"><i data-lucide="clock" style="width:10px;height:10px;display:inline-block;vertical-align:middle"></i> Always open</div>
                 </div>
             </div>
         </div>
@@ -177,7 +178,7 @@
             </div>
             <div class="seed-news-grid">
                 <div class="seed-news-card" onclick="switchPage('chat')">
-                    <div class="seed-icon">🌾</div>
+                    <div class="seed-icon"><i data-lucide="sprout"></i></div>
                     <div class="seed-info">
                         <h4>HD-3086 Wheat — High Demand</h4>
                         <p>Ideal for Haryana conditions. Yields 5.5 t/ha. Drought resistant.</p><span
@@ -185,7 +186,7 @@
                     </div>
                 </div>
                 <div class="seed-news-card" onclick="switchPage('chat')">
-                    <div class="seed-icon">🌽</div>
+                    <div class="seed-icon"><i data-lucide="corn"></i></div>
                     <div class="seed-info">
                         <h4>Pioneer P3522 Maize</h4>
                         <p>Best for Kharif 2025. Average yield 8 t/ha. High market price.</p><span
@@ -193,7 +194,7 @@
                     </div>
                 </div>
                 <div class="seed-news-card" onclick="switchPage('chat')">
-                    <div class="seed-icon">🍅</div>
+                    <div class="seed-icon"><i data-lucide="leaf"></i></div>
                     <div class="seed-info">
                         <h4>Arka Rakshak Tomato</h4>
                         <p>Disease resistant hybrid. 60-65 day maturity. ₹18/kg MSP.</p><span class="seed-badge">High
@@ -221,23 +222,23 @@
         <div class="diag-hero">
             <div
                 style="font-size:11px;font-weight:600;opacity:0.6;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">
-                🔬 AI Powered</div>
+                <i data-lucide="cpu" style="width:12px;height:12px;display:inline-block;vertical-align:middle"></i> AI Powered</div>
             <h1>Crop Diagnosis</h1>
             <p>Upload a photo of your crop to get instant disease analysis and treatment plan</p>
         </div>
         <div class="upload-zone" onclick="document.getElementById('cropInput').click()">
             <input type="file" id="cropInput" accept="image/*" style="display:none" onchange="analyzeCrop(event)">
-            <div class="upload-icon">📷</div>
+            <div class="upload-icon"><i data-lucide="camera" style="width:48px;height:48px"></i></div>
             <div class="upload-text">Upload crop photo</div>
             <div class="upload-sub">Tap to choose from gallery or take a new photo</div>
         </div>
         <div class="upload-actions">
-            <button class="upload-btn primary" onclick="document.getElementById('cropInput').click()">📷 Camera</button>
-            <button class="upload-btn secondary" onclick="document.getElementById('cropInput').click()">🖼 Gallery</button>
+            <button class="upload-btn primary" onclick="document.getElementById('cropInput').click()"><i data-lucide="camera"></i> Camera</button>
+            <button class="upload-btn secondary" onclick="document.getElementById('cropInput').click()"><i data-lucide="image"></i> Gallery</button>
         </div>
         <div class="diag-result" id="diagResult">
             <div class="diag-result-header">
-                <div class="diag-result-icon">🍂</div>
+                <div class="diag-result-icon"><i data-lucide="leaf"></i></div>
                 <div>
                     <div class="diag-disease">Leaf Blight (Alternaria)</div>
                     <div class="diag-confidence">94% confidence · Wheat crop</div>
@@ -259,42 +260,42 @@
             <div class="section-label">Common Diseases — Tap to Diagnose</div>
             <div class="disease-grid">
                 <div class="disease-chip" onclick="showToast('Analyzing Rust pattern...')">
-                    <div class="disease-chip-icon">🟠</div>
+                    <div class="disease-chip-icon"><i data-lucide="sun" style="color:#f97316"></i></div>
                     <div>
                         <div class="disease-chip-text">Wheat Rust</div>
                         <div class="disease-chip-sub">Puccinia species</div>
                     </div>
                 </div>
                 <div class="disease-chip" onclick="showToast('Analyzing Blast pattern...')">
-                    <div class="disease-chip-icon">💨</div>
+                    <div class="disease-chip-icon"><i data-lucide="wind" style="color:#3b82f6"></i></div>
                     <div>
                         <div class="disease-chip-text">Rice Blast</div>
                         <div class="disease-chip-sub">Magnaporthe oryzae</div>
                     </div>
                 </div>
                 <div class="disease-chip" onclick="showToast('Analyzing Wilt pattern...')">
-                    <div class="disease-chip-icon">🥀</div>
+                    <div class="disease-chip-icon"><i data-lucide="frown" style="color:#ef4444"></i></div>
                     <div>
                         <div class="disease-chip-text">Fusarium Wilt</div>
                         <div class="disease-chip-sub">Cotton & Tomato</div>
                     </div>
                 </div>
                 <div class="disease-chip" onclick="showToast('Analyzing Mildew pattern...')">
-                    <div class="disease-chip-icon">⚪</div>
+                    <div class="disease-chip-icon"><i data-lucide="circle" style="color:#d1d5db"></i></div>
                     <div>
                         <div class="disease-chip-text">Powdery Mildew</div>
                         <div class="disease-chip-sub">Vegetables</div>
                     </div>
                 </div>
                 <div class="disease-chip" onclick="showToast('Analyzing pest damage...')">
-                    <div class="disease-chip-icon">🐛</div>
+                    <div class="disease-chip-icon"><i data-lucide="bug" style="color:#10b981"></i></div>
                     <div>
                         <div class="disease-chip-text">Stem Borer</div>
                         <div class="disease-chip-sub">Sugarcane & Rice</div>
                     </div>
                 </div>
                 <div class="disease-chip" onclick="showToast('Analyzing deficiency...')">
-                    <div class="disease-chip-icon">💛</div>
+                    <div class="disease-chip-icon"><i data-lucide="alert-circle" style="color:#fbbf24"></i></div>
                     <div>
                         <div class="disease-chip-text">Nutrient Deficiency</div>
                         <div class="disease-chip-sub">All crops</div>
@@ -307,17 +308,18 @@
 
     <!-- ===== SCHEMES PAGE ===== -->
     <div class="page" id="page-schemes">
-        <div class="schemes-hero">
+        <div class="schemes-hero"
+            style="background:linear-gradient(145deg,#1e3a8a,#3b82f6,#2563eb);padding:64px 24px;color:white;position:relative;overflow:hidden">
             <div
                 style="font-size:11px;font-weight:600;opacity:0.6;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">
-                🏛 Government of India</div>
-            <h1>Farming Schemes</h1>
-            <p style="font-size:15px;opacity:0.7" id="schemePersonalizationStatus">All available schemes</p>
+                <i data-lucide="file-badge" style="width:12px;height:12px;display:inline-block;vertical-align:middle"></i> Benefits Portal</div>
+            <h1>Govt Schemes</h1>
+            <p style="font-size:15px;opacity:0.75" id="schemePersonalizationStatus">Access direct benefits, subsidies, and insurance programs</p>
         </div>
         
         <div class="scheme-search-action" style="padding: 0 20px 15px;">
-            <button class="calc-btn" style="display:flex;align-items:center;justify-content:center;gap:8px" onclick="openSchemeModal()">
-                <span>🔍</span> Find Personalized Schemes
+            <button class="btn btn-primary" style="width:100%" onclick="openSchemeModal()">
+                <i data-lucide="search" style="width:16px;height:16px;margin-right:8px"></i> Find Personalized Schemes
             </button>
         </div>
 
@@ -395,8 +397,8 @@
                     });
                 </script>
             </div>
-            <div style="padding:16px 24px;border-top:1px solid #eee;background:#fafafa;">
-                <button class="calc-btn" onclick="submitPersonalizedSchemes()">Show Matching Schemes</button>
+            <div style="padding:16px 24px;border-top:1px solid var(--border);background:var(--surface-sunken);">
+                <button class="btn btn-primary" style="width:100%" onclick="submitPersonalizedSchemes()">Show Matching Schemes</button>
             </div>
         </div>
         <div style="height:80px"></div>
@@ -407,12 +409,12 @@
         <div class="market-hero">
             <div
                 style="font-size:11px;font-weight:600;opacity:0.6;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">
-                🛒 Farmer Marketplace</div>
+                <i data-lucide="shopping-cart" style="width:12px;height:12px;display:inline-block;vertical-align:middle"></i> Farmer Marketplace</div>
             <h1 style="font-size:32px;font-weight:700;letter-spacing:-1px;margin-bottom:6px">AgriShop</h1>
             <p style="font-size:15px;opacity:0.7">Seeds · Fertilizers · Pesticides · Tools</p>
         </div>
         <div class="market-search">
-            <span>🔍</span>
+            <i data-lucide="search"></i>
             <input type="text" id="marketSearchInput" placeholder="Search seeds, fertilizers, tools..." oninput="searchProducts(this.value)">
         </div>
         <div class="expert-strip">
@@ -420,14 +422,14 @@
                 <h3>Connect with Experts</h3>
                 <p>Get advice from certified agronomists</p>
             </div>
-            <button class="expert-btn" onclick="showToast('Connecting to expert — avg wait 2 min')">📞 Call Now</button>
+            <button class="btn btn-secondary" onclick="showToast('Connecting to expert — avg wait 2 min')"><i data-lucide="phone" style="width:14px;height:14px;display:inline-block;vertical-align:middle"></i> Call Now</button>
         </div>
         <div class="market-cats" id="marketCategoryStrip">
             <button class="market-cat active" onclick="filterProducts('all', this)">All</button>
-            <button class="market-cat" onclick="filterProducts('seeds', this)">🌱 Seeds</button>
-            <button class="market-cat" onclick="filterProducts('fertilizers', this)">🧪 Fertilizers</button>
-            <button class="market-cat" onclick="filterProducts('pesticides', this)">🐛 Pesticides</button>
-            <button class="market-cat" onclick="filterProducts('tools', this)">⚙️ Tools</button>
+            <button class="market-cat" onclick="filterProducts('seeds', this)"><i data-lucide="sprout"></i> Seeds</button>
+            <button class="market-cat" onclick="filterProducts('fertilizers', this)"><i data-lucide="flask-conical"></i> Fertilizers</button>
+            <button class="market-cat" onclick="filterProducts('pesticides', this)"><i data-lucide="bug"></i> Pesticides</button>
+            <button class="market-cat" onclick="filterProducts('tools', this)"><i data-lucide="hammer"></i> Tools</button>
         </div>
         <div class="market-grid" id="marketGridContainer">
             <!-- Products injected here via JS -->
@@ -436,15 +438,14 @@
         <div style="height:80px"></div>
     </div>
 
-    <!-- ===== FERTILIZER CALCULATOR ===== -->
+    <!-- ===== FERTILIZER PAGE ===== -->
     <div class="page" id="page-fertilizer">
         <div class="fert-hero">
             <div
                 style="font-size:11px;font-weight:600;opacity:0.6;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">
-                🧪 AI Analysis</div>
-            <h1>Fertilizer Calculator</h1>
-            <p style="font-size:15px;opacity:0.75">Get precise fertilizer recommendations with good/better/best analysis
-            </p>
+                <i data-lucide="flask-conical" style="width:12px;height:12px;display:inline-block;vertical-align:middle"></i> Precision Farming</div>
+            <h1>Fertilizer Calc</h1>
+            <p>Calculate exact fertilizer requirements based on soil health and crop type</p>
         </div>
         <div class="fert-form">
             <div class="fert-card">
@@ -512,7 +513,7 @@
                         oninput="lookupFertilizer(this.value)"></div>
                 <div class="fert-search-result" id="fertSearchResult"></div>
             </div>
-            <button class="calc-btn" onclick="calculateFertilizer()">⚗️ Calculate My Fertilizer Plan</button>
+            <button class="btn btn-primary" style="width:100%" onclick="calculateFertilizer()"><i data-lucide="flask-conical" style="width:18px;height:18px;display:inline-block;vertical-align:middle;margin-right:8px"></i> Calculate My Fertilizer Plan</button>
             <div style="height:16px"></div>
             <div class="fert-result" id="fertResult">
                 <h3>Your Fertilizer Plan</h3>
@@ -528,7 +529,7 @@
                     <tbody id="fertTableBody"></tbody>
                 </table>
                 <div class="fert-warning">
-                    <div class="fert-warning-icon">⚠️</div>
+                    <div class="fert-warning-icon"><i data-lucide="alert-triangle" style="width:16px;height:16px;color:var(--orange)"></i></div>
                     <div class="fert-warning-text">Always do a patch test before full application. Avoid applying during
                         heavy rain. Store fertilizers in dry, shaded areas. Follow safety guidelines on product labels.
                     </div>
@@ -544,46 +545,45 @@
     <!-- ===== AI CHAT PAGE ===== -->
     <div class="page" id="page-chat">
         <div class="chat-header">
-            <div class="chat-avatar">🤖</div>
+            <div class="chat-avatar"><i data-lucide="bot"></i></div>
             <div class="chat-header-info">
                 <h3>AgriNexus AI</h3>
-                <p><span class="chat-online"></span>Online · Powered by Gemini</p>
+                <p><span class="chat-online"></span>Online ·</p>
             </div>
             <div style="margin-left:auto;font-size:22px;cursor:pointer" id="speakerToggleBtn"
-                onclick="toggleSpeaker()">🔊</div>
+                onclick="toggleSpeaker()"><i data-lucide="volume-2"></i></div>
         </div>
         <div class="chat-messages" id="chatMessages">
             <div class="msg ai">
-                <div class="msg-bubble">👋 Namaste! I'm your AgriNexus AI assistant. I can help you with crop diagnosis,
+                <div class="msg-bubble">Namaste! I'm your AgriNexus AI assistant. I can help you with crop diagnosis,
                     fertilizer advice, government schemes, seed recommendations, weather analysis, and more. What would
                     you like help with today?</div>
                 <div class="msg-time">Now</div>
             </div>
             <div class="msg ai">
-                <div class="msg-bubble">📸 You can also <strong>upload a photo</strong> of your crop, and I'll diagnose
+                <div class="msg-bubble">You can also <strong>upload a photo</strong> of your crop, and I'll diagnose
                     it instantly. Or describe your problem in your own words.</div>
                 <div class="msg-time">Now</div>
             </div>
         </div>
         <div class="chat-input-area">
             <div class="chat-suggestions" id="chatSuggestions">
-                <button class="chat-suggestion" onclick="sendSuggestion('मुझे खाद और उर्वरक (Fertilizer) के बारे में सलाह चाहिए।')">🌾 Fertilizer advice</button>
-                <button class="chat-suggestion" onclick="sendSuggestion('मेरी फसल में बीमारी/कीड़े लग गए हैं, क्या उपाय है?')">🐛 Crop disease help</button>
-                <button class="chat-suggestion" onclick="sendSuggestion('इस मौसम में कौन सी फसल बोना सबसे अच्छा रहेगा?')">🌱 Seed advice</button>
-                <button class="chat-suggestion" onclick="sendSuggestion('अगले हफ्ते का मौसम कैसा रहेगा और मेरी फसल पर क्या असर पड़ेगा?')">🌤 Weather impact</button>
+                <button class="chat-suggestion" onclick="sendSuggestion('मुझे खाद और उर्वरक (Fertilizer) के बारे में सलाह चाहिए।')"> Fertilizer advice</button>
+                <button class="chat-suggestion" onclick="sendSuggestion('मेरी फसल में बीमारी/कीड़े लग गए हैं, क्या उपाय है?')"> Crop disease help</button>
+                <button class="chat-suggestion" onclick="sendSuggestion('इस मौसम में कौन सी फसल बोना सबसे अच्छा रहेगा?')"> Seed advice</button>
+                <button class="chat-suggestion" onclick="sendSuggestion('अगले हफ्ते का मौसम कैसा रहेगा और मेरी फसल पर क्या असर पड़ेगा?')"> Weather impact</button>
             </div>
-            <div class="chat-input-row">
-                <div class="chat-input-box">
-                    <button class="chat-icon-btn" title="Upload file"
-                        onclick="showToast('File upload — tap to attach photo, PDF, or soil report')">📎</button>
-                    <textarea id="chatInput" placeholder="Ask anything about your farm..." rows="1"
-                        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
-                    <button class="chat-icon-btn" title="Camera"
-                        onclick="showToast('Camera — point at your crop for instant diagnosis')">📷</button>
-                    <button class="chat-icon-btn" title="Voice Input" id="micBtn"
-                        onclick="startVoiceRecording()">🎙</button>
-                </div>
-                <button class="chat-send-btn" onclick="sendChat()">↑</button>
+            <div class="chat-input-container">
+                <button class="icon-btn attach" onclick="showToast('File upload — tap to attach photo, PDF, or soil report')">
+                    <i data-lucide="paperclip"></i>
+                </button>
+                <textarea id="chatInput" placeholder="Ask anything about your farm..." class="chat-input" rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
+                <button class="icon-btn mic" id="micBtn" onclick="startVoiceRecording()">
+                    <i data-lucide="mic"></i>
+                </button>
+                <button class="send-btn" onclick="sendChat()">
+                    <i data-lucide="send"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -595,54 +595,54 @@
             <div class="share-title">Share this Reel</div>
             <div class="share-grid">
                 <div class="share-item" onclick="showToast('Sharing on WhatsApp...');closeShareDirect()">
-                    <div class="share-icon" style="background:#25d366">💬</div>
+                    <div class="share-icon" style="background:#25d366"><i data-lucide="message-circle"></i></div>
                     <div class="share-item-label">WhatsApp</div>
                 </div>
                 <div class="share-item" onclick="showToast('Sharing on Instagram...');closeShareDirect()">
                     <div class="share-icon"
-                        style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">📸</div>
+                        style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)"><i data-lucide="instagram"></i></div>
                     <div class="share-item-label">Instagram</div>
                 </div>
                 <div class="share-item" onclick="showToast('Sharing on Facebook...');closeShareDirect()">
-                    <div class="share-icon" style="background:#1877f2">👍</div>
+                    <div class="share-icon" style="background:#1877f2"><i data-lucide="facebook"></i></div>
                     <div class="share-item-label">Facebook</div>
                 </div>
                 <div class="share-item" onclick="showToast('Downloading reel...');closeShareDirect()">
-                    <div class="share-icon" style="background:var(--gray-200)">⬇️</div>
+                    <div class="share-icon" style="background:var(--gray-200)"><i data-lucide="download"></i></div>
                     <div class="share-item-label">Download</div>
                 </div>
             </div>
-            <button class="share-close" onclick="closeShareDirect()">Cancel</button>
+            <button class="btn btn-secondary" style="width:100%" onclick="closeShareDirect()">Cancel</button>
         </div>
     </div>
 
     <!-- BOTTOM NAV -->
     <div class="bottom-nav">
         <div class="bn-tab active" onclick="switchPage('home')" id="bn-home">
-            <div class="bn-icon">🏡</div>
+            <div class="bn-icon"><i data-lucide="home"></i></div>
             <div class="bn-label">Home</div>
         </div>
         <div class="bn-tab" onclick="switchPage('schemes')" id="bn-schemes">
-            <div class="bn-icon">📋</div>
+            <div class="bn-icon"><i data-lucide="file-text"></i></div>
             <div class="bn-label">Schemes</div>
         </div>
         <div class="bn-tab" onclick="switchPage('fertilizer')" id="bn-fertilizer">
-            <div class="bn-icon">🧪</div>
+            <div class="bn-icon"><i data-lucide="flask-conical"></i></div>
             <div class="bn-label">Fertilizer</div>
         </div>
         <div class="bn-reel-btn" onclick="showToast('Loading Farm Reels...')">
-            <div class="bn-reel-icon">▶️</div>
+            <div class="bn-reel-icon"><i data-lucide="play-square"></i></div>
         </div>
         <div class="bn-tab" onclick="switchPage('diagnosis')" id="bn-diagnosis">
-            <div class="bn-icon">🔬</div>
+            <div class="bn-icon"><i data-lucide="scan"></i></div>
             <div class="bn-label">Diagnose</div>
         </div>
         <div class="bn-tab" onclick="switchPage('market')" id="bn-market">
-            <div class="bn-icon">🛒</div>
+            <div class="bn-icon"><i data-lucide="shopping-cart"></i></div>
             <div class="bn-label">Market</div>
         </div>
         <div class="bn-tab" onclick="switchPage('chat')" id="bn-chat">
-            <div class="bn-icon">🤖</div>
+            <div class="bn-icon"><i data-lucide="message-circle"></i></div>
             <div class="bn-label">AI Chat</div>
         </div>
     </div>
